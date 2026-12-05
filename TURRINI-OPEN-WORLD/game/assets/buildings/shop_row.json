@@ -1,0 +1,12 @@
+{
+  "id": "shop_row",
+  "name": "Shop Row",
+  "districts": ["midtown", "residential"],
+  "style": "facade_brick",
+  "shop": true,
+  "minFloors": 2,
+  "maxFloors": 3,
+  "tints": ["#ffffff", "#f2e2d0", "#e0d0c0"],
+  "roofDetails": false,
+  "weight": 2
+}
