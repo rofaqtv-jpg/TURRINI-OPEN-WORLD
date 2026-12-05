@@ -1,0 +1,12 @@
+{
+  "id": "brick_apartment",
+  "name": "Brick Apartments",
+  "districts": ["midtown", "residential"],
+  "style": "facade_brick",
+  "shop": false,
+  "minFloors": 3,
+  "maxFloors": 7,
+  "tints": ["#ffffff", "#f0d8c8", "#d8c8b8", "#e8e0d0", "#c8b8a8"],
+  "roofDetails": false,
+  "weight": 3
+}
