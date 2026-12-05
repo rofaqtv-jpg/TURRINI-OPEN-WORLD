@@ -1,0 +1,11 @@
+{
+  "id": "hydrant",
+  "name": "Fire Hydrant",
+  "parts": [
+    { "shape": "cylinder", "size": [0.3, 0.7, 0.3], "pos": [0, 0.35, 0], "color": "#c8281e", "sides": 8 },
+    { "shape": "sphere", "size": [0.34, 0.24, 0.34], "pos": [0, 0.74, 0], "color": "#d8362a", "sides": 6 },
+    { "shape": "cylinder", "size": [0.12, 0.5, 0.12], "pos": [0, 0.5, 0], "rot": [0, 0, 90], "color": "#a81f17", "sides": 6 }
+  ],
+  "collider": { "shape": "cylinder", "size": [0.32, 0.8, 0.32], "pos": [0, 0.4, 0] },
+  "dynamic": 40
+}
