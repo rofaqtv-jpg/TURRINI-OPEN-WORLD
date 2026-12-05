@@ -1,1 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05070a">
+<title>TURRINI OPEN WORLD</title>
 
+<style>
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #05070a;
+    color: white;
+    font-family: Arial, sans-serif;
+    touch-action: none;
+}
+
+#game {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.layer {
+    position: fixed;
+    inset: 0;
+}
+
+#loading {
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    background: #05070a;
+}
+
+.brand {
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: 8px;
+}
+
+.loading-caption {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #999;
+}
+
+.bar {
+    width: 260px;
+    height: 5px;
+    background: #292929;
+}
+
+#bar-fill {
+    height: 100%;
+    width: 0%;
+    background: #d52b35;
+}
+
+#load-text {
+    font-size: 12px;
+    color: #aaa;
+}
+
+#fatal {
+    display: none;
+    z-index: 50;
+    padding: 25px;
+    background: #210a0a;
+    color: #ffaaaa;
+    font-family: monospace;
+    white-space: pre-wrap;
+    overflow: auto;
+}
+
+#title, #pause, #settings {
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000b;
+    pointer-events: auto;
+}
+
+.panel {
+    width: min(440px, 90vw);
+    padding: 30px;
+    background: #10151c;
+    border: 1px solid #343b46;
+}
+
+.panel h1 {
+    font-size: 36px;
+    letter-spacing: 5px;
+}
+
+.panel p {
+    color: #999;
+    font-size: 12px;
+}
+
+button {
+    background: #191f28;
+    color: white;
+    border: 1px solid #555;
+    padding: 12px;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+button:active, button.down {
+    background: #a51f2a;
+}
+
+.menu-buttons {
+    display: grid;
+    gap: 10px;
+}
+
+.menu-buttons button:first-child {
+    background: #a51f2a;
+}
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0;
+    font-size: 12px;
+}
+
+.seg {
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+}
+
+.seg button {
+    padding: 7px;
+    font-size: 10px;
+}
+
+.seg button.on {
+    background: #a51f2a;
+}
+
+#hud {
+    z-index: 5;
+    pointer-events: none;
+    text-shadow: 0 1px 3px black;
+}
+
+#top-left {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    display: flex;
+    gap: 15px;
+    font-weight: bold;
+}
+
+#money {
+    color: #8ff0a4;
+}
+
+#wanted {
+    color: #ffd34f;
+}
+
+.star {
+    opacity: .25;
+}
+
+.star.on {
+    opacity: 1;
+}
+
+#top-right {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    text-align: right;
+    font-size: 12px;
+}
+
+#objective {
+    position: absolute;
+    top: 18%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #080b10cc;
+    padding: 12px;
+    text-align: center;
+}
+
+#speedo {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    background: #080b10cc;
+    padding: 12px;
+    text-align: right;
+}
+
+#speed {
+    font-size: 42px;
+    font-weight: bold;
+}
+
+#unit {
+    font-size: 10px;
+}
+
+#gear {
+    margin-left: 8px;
+}
+
+#health-wrap {
+    width: 130px;
+    height: 5px;
+    background: #444;
+    margin-top: 6px;
+}
+
+#health-bar {
+    height: 100%;
+    width: 100%;
+    background: #e34b55;
+}
+
+#minimap-wrap {
+    position: absolute;
+    left: 15px;
+    bottom: 15px;
+    width: 110px;
+    height: 110px;
+    border: 2px solid #fff8;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #101820aa;
+}
+
+#minimap-canvas {
+    width: 100%;
+    height: 100%;
+}
+
+#prompt {
+    position: absolute;
+    left: 50%;
+    bottom: 20%;
+    transform: translateX(-50%);
+    background: #090d13cc;
+    padding: 10px;
+}
+
+#toasts {
+    position: absolute;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.toast {
+    background: #101720;
+    padding: 9px;
+    margin: 5px;
+    border-left: 3px solid #c32b36;
+}
+
+#banner {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #090d13dd;
+    padding: 15px;
+    text-align: center;
+}
+
+#fade {
+    position: absolute;
+    inset: 0;
+    background: black;
+    opacity: 0;
+    transition: opacity .48s;
+}
+
+#fade.on {
+    opacity: 1;
+}
+
+#controls {
+    z-index: 10;
+    pointer-events: none;
+}
+
+.control {
+    position: absolute;
+    min-width: 48px;
+    min-height: 48px;
+    border-radius: 50%;
+    background: #101820aa;
+    border: 1px solid #ffffff66;
+    color: white;
+    pointer-events: auto;
+    touch-action: none;
+}
+
+#joystick {
+    position: absolute;
+    left: 22px;
+    bottom: 24px;
+    width: 118px;
+    height: 118px;
+    border: 1px solid #ffffff55;
+    border-radius: 50%;
+    background: #ffffff12;
+    pointer-events: auto;
+}
+
+#joystick-knob {
+    position: absolute;
+    left: 34px;
+    top: 34px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #ffffff55;
+}
+
+#btn-enter { right: 22px; bottom: 100px; }
+#btn-sprint { left: 145px; bottom: 30px; }
+#btn-jump { left: 205px; bottom: 30px; }
+#btn-left { right: 150px; bottom: 30px; }
+#btn-right { right: 90px; bottom: 30px; }
+#btn-gas { right: 22px; bottom: 30px; }
+#btn-brake { right: 22px; bottom: 90px; }
+#btn-hand { right: 210px; bottom: 30px; }
+#btn-horn { right: 270px; bottom: 30px; }
+#btn-cam { right: 22px; top: 80px; }
+#btn-lights { right: 82px; top: 80px; }
+#btn-reset { right: 142px; top: 80px; }
+#btn-pause { right: 18px; top: 14px; }
+
+@media(max-width:600px) {
+    #speed { font-size: 32px; }
+    #minimap-wrap {
+        width: 85px;
+        height: 85px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="game"></canvas>
+
+<!-- LOADING -->
+<div id="loading" class="layer">
+    <div class="brand">TURRINI</div>
+    <div class="loading-caption">OPEN WORLD</div>
+    <div class="bar">
+        <div id="bar-fill"></div>
+    </div>
+    <div id="load-text">INITIALIZING GAME</div>
+</div>
+
+<div id="fatal" class="layer"></div>
+
+<!-- MAIN MENU -->
+<section id="title" class="layer">
+    <div class="panel">
+        <h1>TURRINI</h1>
+        <p>OPEN WORLD • DRIVE YOUR STORY</p>
+
+        <div class="menu-buttons">
+            <button id="btn-play">NEW GAME</button>
+            <button id="btn-continue" class="hidden">CONTINUE</button>
+            <button id="btn-title-settings">SETTINGS</button>
+        </div>
+    </div>
+</section>
+
+<!-- PAUSE -->
+<section id="pause" class="layer hidden">
+    <div class="panel">
+        <h1>PAUSED</h1>
+        <p>GAME PAUSED</p>
+
+        <div class="menu-buttons">
+            <button id="btn-resume">RESUME</button>
+            <button id="btn-pause-settings">SETTINGS</button>
+            <button id="btn-save">SAVE GAME</button>
+            <button id="btn-quit">QUIT TO TITLE</button>
+        </div>
+    </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="layer hidden">
+    <div class="panel">
+        <h1>SETTINGS</h1>
+
+        <div class="setting-row">
+            QUALITY
+            <div id="seg-quality" class="seg">
+                <button data-v="0">LOW</button>
+                <button data-v="1">MED</button>
+                <button data-v="2">HIGH</button>
+                <button data-v="-1">AUTO</button>
+            </div>
+        </div>
+
+        <div class="setting-row">
+            INVERT Y
+            <div id="seg-invert" class="seg">
+                <button data-v="0">OFF</button>
+                <button data-v="1">ON</button>
+            </div>
+        </div>
+
+        <div class="setting-row">
+            UNITS
+            <div id="seg-units" class="seg">
+                <button data-v="0">KM/H</button>
+                <button data-v="1">MPH</button>
+            </div>
+        </div>
+
+        <div class="setting-row">
+            FPS
+            <div id="seg-fps" class="seg">
+                <button data-v="0">OFF</button>
+                <button data-v="1">ON</button>
+            </div>
+        </div>
+
+        <div class="setting-row">
+            WEATHER
+            <div id="seg-weather" class="seg">
+                <button data-v="auto">AUTO</button>
+                <button data-v="clear">CLEAR</button>
+                <button data-v="rain">RAIN</button>
+                <button data-v="storm">STORM</button>
+            </div>
+        </div>
+
+        <div class="setting-row">
+            TIME
+            <div id="seg-time" class="seg">
+                <button data-v="8">DAY</button>
+                <button data-v="19">NIGHT</button>
+            </div>
+        </div>
+
+        <div class="setting-row">
+            VOLUME
+            <input id="rng-volume" type="range" min="0" max="100" value="70">
+            <span id="val-volume">70%</span>
+        </div>
+
+        <div class="setting-row">
+            SENSITIVITY
+            <input id="rng-sens" type="range" min="20" max="200" value="100">
+            <span id="val-sens">100%</span>
+        </div>
+
+        <button id="btn-settings-back">BACK</button>
+    </div>
+</section>
+
+<!-- HUD -->
+<div id="hud" class="layer hidden">
+
+    <div id="top-left">
+        <span id="money">$500</span>
+
+        <span id="wanted">
+            <i class="star">★</i>
+            <i class="star">★</i>
+            <i class="star">★</i>
+            <i class="star">★</i>
+            <i class="star">★</i>
+        </span>
+    </div>
+
+    <div id="top-right">
+        <span id="clock">08:00</span>
+        <br>
+        <span id="weather">CLEAR</span>
+        <br>
+        <span id="fps"></span>
+    </div>
+
+    <div id="objective" class="hidden">
+        <div id="obj-text"></div>
+        <div id="obj-timer"></div>
+    </div>
+
+    <div id="speedo" class="hidden">
+        <span id="speed">0</span>
+        <span id="unit">KM/H</span>
+        <span id="gear">N</span>
+
+        <div id="health-wrap">
+            <div id="health-bar"></div>
+        </div>
+    </div>
+
+    <div id="minimap-wrap">
+        <canvas id="minimap-canvas" width="256" height="256"></canvas>
+    </div>
+
+    <div id="prompt" class="hidden"></div>
+    <div id="toasts"></div>
+
+    <div id="banner" class="hidden">
+        <div id="banner-title"></div>
+        <div id="banner-sub"></div>
+    </div>
+
+    <div id="fade"></div>
+</div>
+
+<!-- TOUCH CONTROLS -->
+<div id="controls" class="layer">
+
+    <div id="joystick" class="hidden">
+        <div id="joystick-knob"></div>
+    </div>
+
+    <button id="btn-enter" class="control hidden">CAR</button>
+    <button id="btn-sprint" class="control hidden">RUN</button>
+    <button id="btn-jump" class="control hidden">JUMP</button>
+
+    <button id="btn-left" class="control hidden">◀</button>
+    <button id="btn-right" class="control hidden">▶</button>
+
+    <button id="btn-gas" class="control hidden">GAS</button>
+    <button id="btn-brake" class="control hidden">BRK</button>
+
+    <button id="btn-hand" class="control hidden">HB</button>
+    <button id="btn-horn" class="control hidden">HORN</button>
+
+    <button id="btn-cam" class="control">CAM</button>
+    <button id="btn-lights" class="control hidden">LIGHT</button>
+    <button id="btn-reset" class="control hidden">RESET</button>
+    <button id="btn-pause" class="control">Ⅱ</button>
+
+</div>
+
+<!-- GAME ENGINE -->
+<script src="./game.js" defer></script>
+
+</body>
+  </html>
