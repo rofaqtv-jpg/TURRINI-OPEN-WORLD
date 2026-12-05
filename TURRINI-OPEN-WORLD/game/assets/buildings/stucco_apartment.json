@@ -1,0 +1,12 @@
+{
+  "id": "stucco_apartment",
+  "name": "Stucco Apartments",
+  "districts": ["midtown", "residential"],
+  "style": "facade_apartment",
+  "shop": false,
+  "minFloors": 3,
+  "maxFloors": 8,
+  "tints": ["#ffffff", "#ffe2c4", "#d9ecff", "#e6f2d8", "#ffd9d9"],
+  "roofDetails": false,
+  "weight": 3
+}
