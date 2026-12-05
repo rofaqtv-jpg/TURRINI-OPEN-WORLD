@@ -1,0 +1,12 @@
+{
+  "id": "statue",
+  "name": "Founder Statue",
+  "parts": [
+    { "shape": "box", "size": [3.2, 0.5, 3.2], "pos": [0, 0.25, 0], "color": "#8d8f92" },
+    { "shape": "box", "size": [2.2, 2.0, 2.2], "pos": [0, 1.5, 0], "color": "#a4a6a8" },
+    { "shape": "cylinder", "size": [0.9, 2.6, 0.9], "pos": [0, 3.8, 0], "color": "#5d7a6a", "sides": 8 },
+    { "shape": "sphere", "size": [0.8, 0.8, 0.8], "pos": [0, 5.4, 0], "color": "#5d7a6a", "sides": 6 },
+    { "shape": "box", "size": [2.4, 0.3, 0.3], "pos": [0, 4.3, 0], "color": "#5d7a6a" }
+  ],
+  "collider": { "shape": "box", "size": [3.2, 3.0, 3.2], "pos": [0, 1.5, 0] }
+}
