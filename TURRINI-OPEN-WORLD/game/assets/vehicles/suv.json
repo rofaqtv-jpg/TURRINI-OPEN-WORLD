@@ -1,0 +1,39 @@
+{
+  "id": "suv",
+  "name": "Turrini Monte",
+  "kind": "car",
+  "colors": ["#2f3b4a", "#7d1f1f", "#e9ebee", "#1b1d21", "#3d6b4a", "#b9a37a", "#4a5f8a"],
+  "body": {
+    "width": 1.95,
+    "profile": [[-2.3, 0.42], [2.3, 0.42], [2.36, 0.7], [2.28, 1.02], [1.3, 1.1], [-2.25, 1.1], [-2.32, 0.9]]
+  },
+  "cabin": {
+    "width": 1.74,
+    "profile": [[-2.25, 1.1], [1.3, 1.1], [0.8, 1.72], [-2.0, 1.72]],
+    "paintFaces": [3]
+  },
+  "wheels": [
+    { "x": -0.88, "z": 1.45, "radius": 0.42, "width": 0.28 },
+    { "x": 0.88, "z": 1.45, "radius": 0.42, "width": 0.28 },
+    { "x": -0.88, "z": -1.42, "radius": 0.42, "width": 0.28 },
+    { "x": 0.88, "z": -1.42, "radius": 0.42, "width": 0.28 }
+  ],
+  "box": { "width": 1.95, "height": 1.34, "length": 4.7, "y": 1.08 },
+  "parts": [
+    { "shape": "box", "size": [2.0, 0.24, 0.16], "pos": [0, 0.52, 2.3], "color": "#23262a" },
+    { "shape": "box", "size": [2.0, 0.24, 0.16], "pos": [0, 0.52, -2.3], "color": "#23262a" },
+    { "shape": "box", "size": [1.0, 0.24, 0.05], "pos": [0, 0.84, 2.34], "color": "#121417" },
+    { "shape": "box", "size": [0.42, 0.18, 0.06], "pos": [-0.68, 0.88, 2.33], "color": "#f4f1e0", "emissive": "head" },
+    { "shape": "box", "size": [0.42, 0.18, 0.06], "pos": [0.68, 0.88, 2.33], "color": "#f4f1e0", "emissive": "head" },
+    { "shape": "box", "size": [0.3, 0.34, 0.06], "pos": [-0.76, 0.92, -2.31], "color": "#a01010", "emissive": "tail" },
+    { "shape": "box", "size": [0.3, 0.34, 0.06], "pos": [0.76, 0.92, -2.31], "color": "#a01010", "emissive": "tail" },
+    { "shape": "box", "size": [1.5, 0.06, 0.1], "pos": [0, 1.76, -1.9], "color": "#23262a" },
+    { "shape": "box", "size": [0.12, 0.12, 0.2], "pos": [-1.08, 1.2, 1.0], "color": "#1f2226" },
+    { "shape": "box", "size": [0.12, 0.12, 0.2], "pos": [1.08, 1.2, 1.0], "color": "#1f2226" }
+  ],
+  "physics": {
+    "mass": 2000, "engineForce": 8800, "maxSpeed": 40, "brakeForce": 12500, "maxSteer": 30, "grip": 0.95,
+    "drive": "awd", "comY": 0.55,
+    "suspension": { "frequency": 1.6, "damping": 0.6, "rest": 0.4, "travel": 0.28 }
+  }
+}
