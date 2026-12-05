@@ -1,0 +1,12 @@
+{
+  "id": "glass_tower",
+  "name": "Glass Tower",
+  "districts": ["downtown"],
+  "style": "facade_glass",
+  "shop": true,
+  "minFloors": 9,
+  "maxFloors": 21,
+  "tints": ["#ffffff", "#d9edff", "#cdf3ea", "#ffe8c8", "#e6e0ff"],
+  "roofDetails": true,
+  "weight": 3
+}
