@@ -1,0 +1,8 @@
+{
+  "id": "citizen_m",
+  "name": "Citizen",
+  "height": 1.78,
+  "colors": { "skin": "#d9a47c", "hair": "#1c1c1c", "shirt": "#3d6fb3", "pants": "#3a3f47", "shoes": "#222428", "accent": "#ffffff" },
+  "build": { "torsoW": 0.46, "torsoD": 0.25, "torsoH": 0.6, "headSize": 0.25, "armW": 0.12, "armLen": 0.58, "legW": 0.17, "legLen": 0.86 },
+  "animation": { "stride": 0.76, "legSwing": 0.7, "armSwing": 0.6, "bob": 0.03, "runStride": 1.2, "runLegSwing": 1.0, "runArmSwing": 1.05, "runLean": 0.15 }
+}
