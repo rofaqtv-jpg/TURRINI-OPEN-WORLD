@@ -1,0 +1,12 @@
+{
+  "id": "dark_tower",
+  "name": "Obsidian Tower",
+  "districts": ["downtown"],
+  "style": "facade_dark",
+  "shop": true,
+  "minFloors": 8,
+  "maxFloors": 18,
+  "tints": ["#ffffff", "#e0e6f0", "#f0e6d8", "#d8f0e8"],
+  "roofDetails": true,
+  "weight": 2
+}
