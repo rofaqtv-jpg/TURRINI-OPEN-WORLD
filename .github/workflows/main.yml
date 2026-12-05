@@ -1,5 +1,7 @@
 name: Android APK
-
+  run: |
+    chmod +x gradlew
+    ./gradlew assembleDebug --no-daemon
 on:
   push:
     branches: [main]
