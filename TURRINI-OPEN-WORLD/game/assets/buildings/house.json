@@ -1,0 +1,13 @@
+{
+  "id": "house",
+  "name": "House",
+  "districts": ["residential", "suburb"],
+  "style": "facade_apartment",
+  "shop": false,
+  "minFloors": 2,
+  "maxFloors": 2,
+  "tints": ["#ffffff", "#ffe9cf", "#dbeafe", "#e7f5d8", "#ffdcdc", "#f3e8ff"],
+  "roofDetails": false,
+  "roof": "gable",
+  "weight": 4
+}
