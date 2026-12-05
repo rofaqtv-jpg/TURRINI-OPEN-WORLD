@@ -1,0 +1,12 @@
+{
+  "id": "warehouse",
+  "name": "Warehouse",
+  "districts": ["industrial"],
+  "style": "facade_industrial",
+  "shop": false,
+  "minFloors": 2,
+  "maxFloors": 4,
+  "tints": ["#ffffff", "#dfe8ee", "#f0e2cc", "#cfe6d6"],
+  "roofDetails": false,
+  "weight": 3
+}
