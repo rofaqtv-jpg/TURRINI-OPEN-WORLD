@@ -18,23 +18,15 @@ android {
         versionName = "1.0"
     }
 
-    signingConfigs {
-        getByName("debug") {
-            storeFile = file("${rootProject.projectDir}/debug.keystore")
-            storePassword = "android"
-            keyAlias = "androiddebugkey"
-            keyPassword = "android"
-        }
-    }
 
     buildTypes {
-        debug {
-            signingConfig = signingConfigs.getByName("debug")
-        }
-        release {
-            isMinifyEnabled = false
-        }
+    debug {
     }
+
+    release {
+        isMinifyEnabled = false
+    }
+}
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
