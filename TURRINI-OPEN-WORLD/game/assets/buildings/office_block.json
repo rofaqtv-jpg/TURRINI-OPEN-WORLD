@@ -1,0 +1,12 @@
+{
+  "id": "office_block",
+  "name": "Office Block",
+  "districts": ["downtown", "midtown"],
+  "style": "facade_office",
+  "shop": true,
+  "minFloors": 5,
+  "maxFloors": 11,
+  "tints": ["#ffffff", "#f2ead8", "#e2e8ee", "#efe0d6"],
+  "roofDetails": true,
+  "weight": 2
+}
