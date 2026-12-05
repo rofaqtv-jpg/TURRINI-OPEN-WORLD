@@ -1,0 +1,11 @@
+{
+  "id": "street_lamp",
+  "name": "Street Lamp",
+  "parts": [
+    { "shape": "cylinder", "size": [0.22, 7.2, 0.22], "pos": [0, 3.6, 0], "color": "#3a3f46", "sides": 6 },
+    { "shape": "box", "size": [0.14, 0.14, 2.0], "pos": [0, 7.1, 0.9], "color": "#3a3f46" },
+    { "shape": "box", "size": [0.44, 0.14, 0.8], "pos": [0, 7.02, 1.7], "color": "#fff1c2" }
+  ],
+  "collider": { "shape": "box", "size": [0.28, 7.2, 0.28], "pos": [0, 3.6, 0] },
+  "light": { "pos": [0, 0.05, 1.7], "radius": 7.5 }
+}
