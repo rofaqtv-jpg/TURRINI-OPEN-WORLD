@@ -1,0 +1,10 @@
+{
+  "id": "bin",
+  "name": "Trash Bin",
+  "parts": [
+    { "shape": "cylinder", "size": [0.56, 0.9, 0.56], "pos": [0, 0.45, 0], "color": "#2f6b4a", "sides": 8 },
+    { "shape": "cylinder", "size": [0.62, 0.08, 0.62], "pos": [0, 0.94, 0], "color": "#1f2429", "sides": 8 }
+  ],
+  "collider": { "shape": "cylinder", "size": [0.56, 0.95, 0.56], "pos": [0, 0.48, 0] },
+  "dynamic": 25
+}
