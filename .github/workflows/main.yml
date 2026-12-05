@@ -27,14 +27,6 @@ jobs:
           distribution: temurin
           java-version: 17
 
-       - name: Install Gradle 8.11.1
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.11.1'
-          validate-wrappers: false
-
-      - name: Build Android APK
-        run: gradle assembleDebug --no-daemon
       - name: Install dependencies
         working-directory: TURRINI-OPEN-WORLD
         run: npm ci
@@ -47,7 +39,15 @@ jobs:
         working-directory: TURRINI-OPEN-WORLD
         run: npm run android:sync
 
-      
+      - name: Install Gradle 8.11.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+          validate-wrappers: false
+
+      - name: Build Android APK
+        run: gradle assembleDebug --no-daemon
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
