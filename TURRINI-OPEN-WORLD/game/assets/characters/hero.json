@@ -1,0 +1,8 @@
+{
+  "id": "hero",
+  "name": "Turrini",
+  "height": 1.8,
+  "colors": { "skin": "#e2b08a", "hair": "#2a1a10", "shirt": "#c8402c", "pants": "#27303d", "shoes": "#f0f0f0", "accent": "#ffb020" },
+  "build": { "torsoW": 0.46, "torsoD": 0.25, "torsoH": 0.6, "headSize": 0.25, "armW": 0.12, "armLen": 0.58, "legW": 0.17, "legLen": 0.86 },
+  "animation": { "stride": 0.78, "legSwing": 0.75, "armSwing": 0.65, "bob": 0.035, "runStride": 1.25, "runLegSwing": 1.05, "runArmSwing": 1.1, "runLean": 0.16 }
+}
