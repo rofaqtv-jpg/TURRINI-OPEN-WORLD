@@ -281,10 +281,32 @@ export class Vehicle {
     }
     if (!alive) brake = Math.max(brake, spec.brakeForce * 0.06);
 
-    const maxSteer = (spec.maxSteer * DEG) / (1 + Math.abs(vF) * 0.032);
-    const target = clamp(inp.steer, -1, 1) * maxSteer;
-    this.steerAngle = approach(this.steerAngle, target, (Math.abs(target) < Math.abs(this.steerAngle) ? 3.0 : 2.0) * dt);
+    // Speed-sensitive steering.
+// Strong steering at low speed and reduced steering at high speed.
+const speed = Math.abs(vF);
 
+const steeringReduction = clamp(
+  1 - speed * 0.012,
+  0.48,
+  1
+);
+
+const maxSteer =
+  spec.maxSteer * DEG * steeringReduction;
+
+const steerInput = clamp(inp.steer, -1, 1);
+
+const target = steerInput * maxSteer;
+
+// Faster response when turning, smooth return to center.
+const steeringResponse =
+  Math.abs(target) > Math.abs(this.steerAngle) ? 5.5 : 7.5;
+
+this.steerAngle = approach(
+  this.steerAngle,
+  target,
+  steeringResponse * dt
+);
     // ---- suspension
     this.suspension.step(dt, this.com, this.lin, this.ang, up);
     this.grounded = this.suspension.groundedCount;
