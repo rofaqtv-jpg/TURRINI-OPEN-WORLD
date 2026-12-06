@@ -9,10 +9,12 @@ import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import android.widget.Toast
+
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
+
+import androidx.webkit.WebViewAssetLoader
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
@@ -21,6 +23,14 @@ fun GameHost(modifier: Modifier = Modifier) {
     AndroidView(
         modifier = modifier,
         factory = { context ->
+
+            val assetLoader = WebViewAssetLoader.Builder()
+                .setDomain("appassets.androidplatform.net")
+                .addPathHandler(
+                    "/assets/",
+                    WebViewAssetLoader.AssetsPathHandler(context)
+                )
+                .build()
 
             WebView(context).apply {
 
@@ -31,12 +41,11 @@ fun GameHost(modifier: Modifier = Modifier) {
                     domStorageEnabled = true
                     databaseEnabled = true
 
-                    allowFileAccess = true
+                    allowFileAccess = false
                     allowContentAccess = true
-                    allowFileAccessFromFileURLs = true
-                    allowUniversalAccessFromFileURLs = true
 
                     mediaPlaybackRequiresUserGesture = false
+                    javaScriptCanOpenWindowsAutomatically = false
                 }
 
                 webChromeClient = object : WebChromeClient() {
@@ -46,7 +55,7 @@ fun GameHost(modifier: Modifier = Modifier) {
                     ): Boolean {
 
                         Log.e(
-                            "GAME_JS",
+                            "TURRINI_JS",
                             "${consoleMessage.message()} | Line: ${consoleMessage.lineNumber()}"
                         )
 
@@ -56,13 +65,23 @@ fun GameHost(modifier: Modifier = Modifier) {
 
                 webViewClient = object : WebViewClient() {
 
+                    override fun shouldInterceptRequest(
+                        view: WebView?,
+                        request: WebResourceRequest?
+                    ): android.webkit.WebResourceResponse? {
+
+                        return request?.url?.let {
+                            assetLoader.shouldInterceptRequest(it)
+                        }
+                    }
+
                     override fun onPageFinished(
                         view: WebView?,
                         url: String?
                     ) {
                         super.onPageFinished(view, url)
 
-                        Log.d("GAME_WEB", "Page loaded: $url")
+                        Log.d("TURRINI_WEB", "Page loaded: $url")
                     }
 
                     override fun onReceivedError(
@@ -73,13 +92,15 @@ fun GameHost(modifier: Modifier = Modifier) {
                         super.onReceivedError(view, request, error)
 
                         Log.e(
-                            "GAME_WEB",
-                            "Error: ${error?.description}"
+                            "TURRINI_WEB",
+                            "Resource error: ${error?.description} | URL: ${request?.url}"
                         )
                     }
                 }
 
-                loadUrl("file:///android_asset/game/index.html")
+                loadUrl(
+                    "https://appassets.androidplatform.net/assets/game/index.html"
+                )
             }
         }
     )
