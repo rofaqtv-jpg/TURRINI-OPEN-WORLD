@@ -43,8 +43,9 @@ export class VehicleManager {
     this.factory = new VehicleFactory(scene);
     for (const bp of bps) this.blueprints.set(bp.id, bp);
 
-    this.headlight = new SpotLight("headlight", new Vector3(0, 0.2, 1.7), new Vector3(0, -0.22, 1).normalize(), 1.05, 5, scene);
-    this.headlight.intensity = 0;
+    this.headlight.intensity = on
+  ? (night ? 3.5 : 0.35)
+  : 0;
     this.headlight.range = 70;
     this.headlight.diffuse = new Color3(1, 0.96, 0.85);
 
@@ -70,9 +71,12 @@ export class VehicleManager {
 
   /** Low quality: no real headlight (emissive lamps + beam sprite only). */
   setLowQuality(low: boolean): void {
-    this.lowQuality = low;
-    this.headlight.setEnabled(!low);
-  }
+  this.lowQuality = low;
+
+  // Keep the player's real headlights available
+  // even when the game is running in low-quality mode.
+  this.headlight.setEnabled(true);
+}
 
   setCurrent(v: Vehicle | null): void {
     this.current = v;
