@@ -76,4 +76,5 @@ dependencies {
     implementation("androidx.datastore:datastore-preferences:1.2.0")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
+implementation("androidx.webkit:webkit:1.14.0")
 }
