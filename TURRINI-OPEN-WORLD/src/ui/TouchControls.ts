@@ -29,7 +29,7 @@ export class TouchControls {
     "btn-reset",
   ];
 
-  private mode: "foot" | "drive" = "foot";
+  private mode: "foot" | "drive" | null = null;
 
   private joyId = -1;
 
